@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>Agenda Telefónica</title>
+    </head>
+    <body>
+            <main>
+                <div id="app">
+                    <div class="container py-5" id="headerApp">
+                            <h1 class="h3 fw-bold text-center">MyContacts<span class="text-primary text-gradient">Pro</span></h1>
+                    </div>
+                    <div class="container py-5" id="nuevoContacto">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="h3 fw-bold"><span class="text-primary text-gradient">Agregar</span> Contacto</h2>
+                        </div>
+                        
+                        <form @submit.prevent="agregarContacto" class="card p-4 shadow-sm">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-bold">Nombre</label>
+                                    <input type="text" v-model="nuevo.nombre" class="form-control" placeholder="Ej. Samuel Nieto" required>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <label class="form-label small fw-bold">Teléfono</label>
+                                    <input type="text" v-model="nuevo.numero" class="form-control" placeholder="+52..." required>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label small fw-bold">Categoría</label>
+                                    <select v-model="nuevo.categoria" class="form-select" required>
+                                        <option value="Trabajo">Trabajo</option>
+                                        <option value="Amigos">Amigos</option>
+                                        <option value="Familia">Familia</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-1 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="contactos" class="container py-5">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="h3 fw-bold">Mis <span class="text-primary text-gradient">Contactos</span></h2>
+                            <span class="badge rounded-pill bg-dark px-3">
+                                <i class="bi bi-people-fill me-1"></i> {{ contactos.length }} Contactos
+                            </span>
+                            <span class="badge rounded-pill bg-primary px-3">
+                                <i class="bi bi-chat-dots-fill me-1"></i> {{ totalMensajes }} SMS
+                            </span>
+                            <span class="badge rounded-pill bg-danger px-3">
+                                <i class="bi bi-telephone-fill me-1"></i> {{ totalLlamadas }} Llamadas
+                            </span>
+                        </div>
+
+                        <div class="row">
+                            <div v-for="(contacto, index) in contactos" :key="index" class="col-md-6 col-lg-4 mb-4">
+                                <div class="card h-100 shadow-sm border-0">
+                                    <div class="card-header d-flex justify-content-between align-items-center bg-white border-0 pt-3">
+                                        <span :class="['badge', getBadgeClass(contacto.categoria)]">
+                                            {{ contacto.categoria }}
+                                        </span>
+                                        
+                                        <button @click="eliminarContacto(index)" class="btn btn-link text-danger p-0 border-0" title="Eliminar contacto">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold mb-1">{{ contacto.nombre }}</h5>
+                                        <p class="card-text text-muted small mb-3">
+                                            <i class="bi bi-telephone-fill me-1"></i> {{ contacto.numero }}
+                                        </p>
+
+                                        <div class="row g-2 mb-2">
+                                            <div class="col-6">
+                                                <div class="p-2 border rounded-3 text-center bg-light">
+                                                    <div class="fw-bold text-primary">{{ contacto.mensajes.length }}</div>
+                                                    <small class="text-muted" style="font-size: 0.7rem;">MENSAJES</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="p-2 border rounded-3 text-center bg-light">
+                                                    <div class="fw-bold text-danger">{{ contacto.llamadas.length }}</div>
+                                                    <small class="text-muted" style="font-size: 0.7rem;">LLAMADAS</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-footer bg-white border-0 pb-3">
+                                        <div class="d-grid gap-2 d-md-flex justify-content-md-between">
+                                            <button @click="simularAccion(index, 'mensajes')" class="btn btn-outline-primary btn-sm flex-fill">
+                                            <i class="bi bi-chat-dots"></i> SMS
+                                            </button>
+                                            <button @click="quitarAccion(index, 'mensajes')" class="btn btn-outline-primary btn-sm flex-grow-0 px-3" :disabled="contacto.mensajes.length === 0">
+                                                <i class="bi bi-dash"></i>
+                                            </button>
+                                            <button @click="simularAccion(index, 'llamadas')" class="btn btn-outline-danger btn-sm flex-fill">
+                                            <i class="bi bi-phone-vibrate"></i> Llamar
+                                            </button>
+                                            <button @click="quitarAccion(index, 'llamadas')" class="btn btn-outline-danger btn-sm flex-grow-0 px-3" :disabled="contacto.llamadas.length === 0">
+                                                <i class="bi bi-dash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <aside>
+
+            </aside>
+            <footer>
+
+            </footer>
+
+        
+        <script src="../js/vue-35.js"></script>
+        <script src="../js/main.js"></script>        
+        <!--<script>
+            const mountedApp = app.mount('#app')
+        </script>-->
+    </body>
+</html>

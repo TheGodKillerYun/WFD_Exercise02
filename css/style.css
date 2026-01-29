@@ -1,0 +1,41 @@
+.parrafo{
+    width: 480;
+    border: 1px solid #0077ff;
+    background-color: violet;
+}
+
+.texto{
+    color: black;
+}
+
+.fondo1{
+    background-color: #0077ff;
+}
+
+.fondo2{
+    background-color: #00ff1a;
+}
+
+.fondo3{
+    background-color: #000;
+}
+
+.texto1{
+    color: #ff0000;
+}
+
+.texto2{
+    color: #8800ff;
+}
+
+.texto3{
+    color: #ffffff;
+}
+
+.texto4{
+    color: #0091ff;
+}
+
+.texto5{
+    color: #00ffae;
+}
